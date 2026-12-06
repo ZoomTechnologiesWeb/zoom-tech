@@ -1,0 +1,126 @@
+import {
+  Aperture,
+  Award,
+  BadgeCheck,
+  BellRing,
+  Building2,
+  Cable,
+  CalendarClock,
+  Camera,
+  CarFront,
+  Cctv,
+  CheckCircle2,
+  CircleCheck,
+  Clock3,
+  Cpu,
+  DoorOpen,
+  ExternalLink,
+  Fingerprint,
+  Flame,
+  GraduationCap,
+  HandCoins,
+  HardHat,
+  Headset,
+  HeartHandshake,
+  Landmark,
+  Layers,
+  LifeBuoy,
+  Mail,
+  MapPin,
+  MessageCircle,
+  MonitorPlay,
+  Network,
+  Phone,
+  PhoneCall,
+  Quote,
+  RadioTower,
+  Route,
+  ScanEye,
+  ScanFace,
+  Send,
+  Settings,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Sun,
+  Target,
+  Users,
+  Wallet,
+  Wifi,
+  Wrench,
+  X,
+} from "lucide-react";
+
+const iconMap = {
+  aperture: Aperture,
+  award: Award,
+  badge: BadgeCheck,
+  bell: BellRing,
+  building: Building2,
+  cable: Cable,
+  calendar: CalendarClock,
+  camera: Camera,
+  barrier: CarFront,
+  cctv: Cctv,
+  check: CheckCircle2,
+  checkCircle: CircleCheck,
+  clock: Clock3,
+  cpu: Cpu,
+  door: DoorOpen,
+  external: ExternalLink,
+  fingerprint: Fingerprint,
+  fire: Flame,
+  graduation: GraduationCap,
+  handcoins: HandCoins,
+  hardhat: HardHat,
+  headset: Headset,
+  heart: HeartHandshake,
+  landmark: Landmark,
+  layers: Layers,
+  lifebuoy: LifeBuoy,
+  mail: Mail,
+  mapPin: MapPin,
+  message: MessageCircle,
+  monitor: MonitorPlay,
+  network: Network,
+  phone: Phone,
+  phoneCall: PhoneCall,
+  quote: Quote,
+  radio: RadioTower,
+  route: Route,
+  scanEye: ScanEye,
+  scanFace: ScanFace,
+  send: Send,
+  settings: Settings,
+  shield: Shield,
+  shieldCheck: ShieldCheck,
+  sparkles: Sparkles,
+  star: Star,
+  sun: Sun,
+  target: Target,
+  users: Users,
+  wallet: Wallet,
+  wifi: Wifi,
+  wrench: Wrench,
+  x: X,
+} as const;
+
+export type IconName = keyof typeof iconMap;
+
+type IconProps = {
+  name: IconName;
+  className?: string;
+  strokeWidth?: number;
+};
+
+export function Icon({ name, className, strokeWidth = 1.8 }: IconProps) {
+  const LucideIcon = iconMap[name];
+  return (
+    <LucideIcon
+      className={className}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+    />
+  );
+}
