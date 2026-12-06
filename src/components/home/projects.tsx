@@ -198,7 +198,7 @@ export function Projects() {
               </div>
             </div>
             <CtaLink
-              href="#contact"
+              href="/contact"
               variant="secondary"
               className="px-6 py-3"
             >

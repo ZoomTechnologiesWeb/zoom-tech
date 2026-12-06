@@ -94,7 +94,7 @@ export function Hero() {
               >
                 Get a Free Consultation
               </CtaLink>
-              <CtaLink href="#services" variant="secondary">
+              <CtaLink href="/services" variant="secondary">
                 Our Services
               </CtaLink>
             </div>

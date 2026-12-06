@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Aperture, Plus, ScanEye, Shield } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { Eyebrow } from "@/components/ui/section-heading";
+import { whatsappUrl } from "@/lib/site";
 
 type WordmarkVariant =
   | "essl"
@@ -117,11 +118,24 @@ function Wordmark({ variant }: { variant: WordmarkVariant }) {
   }
 }
 
-function BrandTile({ brand }: { brand: BrandItem }) {
+function BrandTile({
+  brand,
+  duplicate,
+}: {
+  brand: BrandItem;
+  duplicate: boolean;
+}) {
   return (
-    <div
+    <a
+      href={whatsappUrl(
+        `Hi ZOOM TECHNOLOGIES, I'd like to enquire about ${brand.name} products and solutions.`,
+      )}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={duplicate ? -1 : undefined}
+      aria-label={`Enquire about ${brand.name} products`}
       title={brand.name}
-      className="flex h-20 w-[11.5rem] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 shadow-[0_1px_2px_rgba(7,26,51,0.03)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card sm:h-[5.25rem] sm:w-[12.5rem]"
+      className="group flex h-20 w-[11.5rem] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 shadow-[0_1px_2px_rgba(7,26,51,0.03)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card sm:h-[5.25rem] sm:w-[12.5rem]"
     >
       {brand.kind === "image" ? (
         <Image
@@ -135,7 +149,8 @@ function BrandTile({ brand }: { brand: BrandItem }) {
       ) : (
         <Wordmark variant={brand.variant} />
       )}
-    </div>
+      <span className="sr-only">Open a WhatsApp enquiry</span>
+    </a>
   );
 }
 
@@ -176,6 +191,7 @@ export function Brands() {
                         <BrandTile
                           key={`${brand.name}-${String(duplicate)}`}
                           brand={brand}
+                          duplicate={duplicate}
                         />
                       ))}
                     </div>

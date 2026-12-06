@@ -103,7 +103,7 @@ function AcademyServiceCard({ service }: { service: Service }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <CtaLink href="#academy" variant="white" className="px-6 py-3">
+          <CtaLink href="/training-academy" variant="white" className="px-6 py-3">
             Explore the Academy
           </CtaLink>
           <a

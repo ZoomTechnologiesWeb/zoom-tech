@@ -1,8 +1,6 @@
 import {
   FaFacebookF,
   FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
 } from "react-icons/fa6";
 import { socials, type SocialId } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -10,8 +8,6 @@ import { cn } from "@/lib/utils";
 const socialIcons = {
   instagram: FaInstagram,
   facebook: FaFacebookF,
-  linkedin: FaLinkedinIn,
-  youtube: FaYoutube,
 } satisfies Record<SocialId, typeof FaInstagram>;
 
 const sizes = {

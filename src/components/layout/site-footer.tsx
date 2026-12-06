@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Mail,
   MapPin,
@@ -32,7 +33,7 @@ function FooterLink({
     >
       <span className="relative">
         {children}
-        <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-brand-400 transition-all duration-300 group-hover:w-full" />
+        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-brand-400 transition-transform duration-300 group-hover:scale-x-100" />
       </span>
     </a>
   );
@@ -65,7 +66,7 @@ export function SiteFooter() {
       <div className="container-x relative py-16 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_0.65fr_1fr_0.85fr_1.05fr] xl:gap-8">
           <div>
-            <a href="#home" aria-label="ZOOM TECHNOLOGIES — back to top">
+            <Link href="/" aria-label="ZOOM TECHNOLOGIES — back to home">
               <span className="inline-flex rounded-xl bg-white px-3 py-2.5 shadow-sm">
                 <Image
                   src="/images/logo.png"
@@ -76,7 +77,7 @@ export function SiteFooter() {
                   className="h-9 w-auto"
                 />
               </span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-xs text-[14px] leading-7 text-white/65">
               {`${"Complete security, surveillance and networking solutions for homes, businesses and institutions — delivered with genuine products and dependable support."}`}
             </p>
@@ -109,14 +110,14 @@ export function SiteFooter() {
             <ul className="mt-5 flex flex-col gap-3">
               {footerServices.slice(0, 7).map((service) => (
                 <li key={service.slug}>
-                  <FooterLink href={`#service-${service.slug}`}>
+                  <FooterLink href={`/services#service-${service.slug}`}>
                     {service.title}
                   </FooterLink>
                 </li>
               ))}
               <li>
                 <a
-                  href="#services"
+                  href="/services"
                   className="inline-flex text-[14px] font-semibold text-brand-400 transition hover:text-brand-300"
                 >
                   View all services
@@ -229,12 +230,12 @@ export function SiteFooter() {
               <MapPin className="h-4 w-4 text-brand-500" aria-hidden="true" />
               Chhatrapati Sambhajinagar (Aurangabad), Maharashtra – 431001
             </span>
-            <a
-              href="#home"
+            <Link
+              href="/"
               className="inline-flex font-medium text-white/60 transition hover:text-white"
             >
               Back to top
-            </a>
+            </Link>
           </div>
         </div>
       </div>

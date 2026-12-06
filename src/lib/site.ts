@@ -36,7 +36,7 @@ export const contact = {
     "&output=embed",
 } as const;
 
-export type SocialId = "instagram" | "facebook" | "linkedin" | "youtube";
+export type SocialId = "instagram" | "facebook";
 
 export const socials: ReadonlyArray<{
   id: SocialId;
@@ -52,16 +52,6 @@ export const socials: ReadonlyArray<{
     id: "facebook",
     label: "Facebook",
     href: "https://www.facebook.com/aamerzoom",
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    href: "",
-  },
-  {
-    id: "youtube",
-    label: "YouTube",
-    href: "",
   },
 ];
 
@@ -209,20 +199,20 @@ export type NavLink = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   {
     label: "Services",
-    href: "#services",
+    href: "/services",
     children: services.map((service) => ({
       label: service.title,
-      href: `#service-${service.slug}`,
+      href: `/services#service-${service.slug}`,
     })),
   },
-  { label: "Brands", href: "#brands" },
-  { label: "Training Academy", href: "#academy" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Brands", href: "/brands" },
+  { label: "Training Academy", href: "/training-academy" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const stats = [
@@ -385,9 +375,9 @@ export const footerServices = services.filter(
 );
 
 export const academyLinks = [
-  { label: "Training Programs", href: "#academy" },
-  { label: "CCTV Installation", href: "#academy" },
-  { label: "Access Control Training", href: "#academy" },
-  { label: "Networking & Cabling", href: "#academy" },
+  { label: "Training Programs", href: "/training-academy#training-programs" },
+  { label: "CCTV Installation", href: "/training-academy#training-programs" },
+  { label: "Access Control Training", href: "/training-academy#training-programs" },
+  { label: "Networking & Cabling", href: "/training-academy#training-programs" },
   { label: "Enquire Now", href: trainingEnquiryUrl },
 ];

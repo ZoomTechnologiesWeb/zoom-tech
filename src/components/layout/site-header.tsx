@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   Mail,
@@ -14,21 +16,11 @@ import { SocialLinks } from "@/components/ui/social-links";
 import { contact, navLinks, quoteUrl, services } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const sectionIds = [
-  "home",
-  "services",
-  "brands",
-  "about",
-  "academy",
-  "projects",
-  "contact",
-];
-
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState("#home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -54,34 +46,15 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => Boolean(element));
-
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) {
-          setActiveHref(`#${visible.target.id}`);
-        }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.15, 0.5] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   const closeMobile = () => {
     setMobileOpen(false);
     setMobileServicesOpen(false);
   };
+
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-50">
@@ -136,8 +109,8 @@ export function SiteHeader() {
         )}
       >
         <div className="container-x flex h-[72px] items-center justify-between gap-4 md:h-20">
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="shrink-0"
             aria-label="ZOOM TECHNOLOGIES — go to home"
             onClick={closeMobile}
@@ -151,7 +124,7 @@ export function SiteHeader() {
               sizes="(min-width: 768px) 150px, 120px"
               className="h-10 w-auto md:h-11"
             />
-          </a>
+          </Link>
 
           <nav
             aria-label="Primary navigation"
@@ -163,13 +136,21 @@ export function SiteHeader() {
                   <a
                     href={link.href}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[14px] font-medium transition xl:px-3.5",
-                      "text-slate-700 hover:bg-brand-50 hover:text-brand-700",
-                      activeHref === link.href &&
-                        "bg-brand-50 text-brand-700",
+                      "group/nav flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[14px] font-medium transition-colors duration-300 ease-out xl:px-3.5",
+                      "text-slate-700 hover:text-brand-700",
+                      isActive(link.href) && "text-brand-700",
                     )}
                   >
-                    {link.label}
+                    <span className="relative">
+                      {link.label}
+                      <span
+                        className={cn(
+                          "absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brand-600 transition-transform duration-300 ease-out group-hover/nav:scale-x-100",
+                          isActive(link.href) && "scale-x-100",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </span>
                     <ChevronDown
                       className="h-4 w-4 opacity-60 transition duration-300 group-hover:rotate-180"
                       aria-hidden="true"
@@ -187,7 +168,7 @@ export function SiteHeader() {
                           </p>
                         </div>
                         <a
-                          href="#services"
+                          href="/services"
                           className="inline-flex items-center text-[14px] font-semibold text-brand-700 hover:text-brand-800"
                         >
                           View all
@@ -197,7 +178,7 @@ export function SiteHeader() {
                         {services.map((service) => (
                           <a
                             key={service.slug}
-                            href={`#service-${service.slug}`}
+                            href={`/services#service-${service.slug}`}
                             className="group/item flex items-start gap-3 rounded-xl px-3.5 py-3 text-[14.5px] leading-snug text-slate-600 transition hover:bg-brand-50 hover:text-brand-800"
                           >
                             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[12px] font-semibold text-slate-500 transition group-hover/item:bg-brand-600 group-hover/item:text-white">
@@ -217,13 +198,21 @@ export function SiteHeader() {
                   key={link.label}
                   href={link.href}
                   className={cn(
-                    "rounded-full px-3 py-2.5 text-[14px] font-medium transition xl:px-3.5",
-                    "text-slate-700 hover:bg-brand-50 hover:text-brand-700",
-                    activeHref === link.href &&
-                      "bg-brand-50 text-brand-700",
+                    "group/nav rounded-full px-3 py-2.5 text-[14px] font-medium transition-colors duration-300 ease-out xl:px-3.5",
+                    "text-slate-700 hover:text-brand-700",
+                    isActive(link.href) && "text-brand-700",
                   )}
                 >
-                  {link.label}
+                  <span className="relative">
+                    {link.label}
+                    <span
+                      className={cn(
+                        "absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brand-600 transition-transform duration-300 ease-out group-hover/nav:scale-x-100",
+                        isActive(link.href) && "scale-x-100",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </a>
               ),
             )}
@@ -301,7 +290,7 @@ export function SiteHeader() {
                         {services.map((service) => (
                           <a
                             key={service.slug}
-                            href={`#service-${service.slug}`}
+                            href={`/services#service-${service.slug}`}
                             onClick={closeMobile}
                             className="rounded-lg px-3 py-2.5 text-[14.5px] leading-snug text-slate-600 transition hover:bg-brand-50 hover:text-brand-700"
                           >
@@ -309,7 +298,7 @@ export function SiteHeader() {
                           </a>
                         ))}
                         <a
-                          href="#services"
+                          href="/services"
                           onClick={closeMobile}
                           className="mt-1 inline-flex rounded-lg px-3 py-2.5 text-[14px] font-semibold text-brand-700"
                         >
@@ -325,8 +314,8 @@ export function SiteHeader() {
                     onClick={closeMobile}
                     className={cn(
                       "rounded-xl px-4 py-3.5 text-[16.5px] font-medium transition hover:bg-brand-50 hover:text-brand-700",
-                      activeHref === link.href
-                        ? "bg-brand-50 text-brand-700"
+                      isActive(link.href)
+                        ? "text-brand-700"
                         : "text-navy-900",
                     )}
                   >

@@ -120,7 +120,7 @@ export function About() {
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Talk to our team
               </CtaLink>
-              <CtaLink href="#services" variant="secondary">
+              <CtaLink href="/services" variant="secondary">
                 Explore our services
               </CtaLink>
             </div>
