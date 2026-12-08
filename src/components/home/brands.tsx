@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Aperture, Plus, ScanEye, Shield } from "lucide-react";
+import Link from "next/link";
+import { Aperture, ArrowRight, Plus, ScanEye, Shield } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
-import { Eyebrow } from "@/components/ui/section-heading";
 import { whatsappUrl } from "@/lib/site";
 
 type WordmarkVariant =
@@ -73,8 +73,8 @@ function Wordmark({ variant }: { variant: WordmarkVariant }) {
     case "essl":
       return (
         <span className="flex flex-col items-center leading-none">
-          <span className="font-display text-[24px] font-black tracking-tight text-[#0b3a7a] italic">
-            e<span className="text-[#15a34a]">SSL</span>
+          <span className="font-display text-[24px] font-black tracking-tight text-navy-900 italic">
+            e<span className="text-accent-600">SSL</span>
           </span>
           <span className="mt-1 text-[6px] font-semibold tracking-[0.24em] text-slate-400 uppercase">
             Fortress of Security
@@ -83,10 +83,10 @@ function Wordmark({ variant }: { variant: WordmarkVariant }) {
       );
     case "secure-eye":
       return (
-        <span className="flex items-center gap-1.5 text-navy-900">
-          <ScanEye className="h-5 w-5 text-brand-600" aria-hidden="true" />
+        <span className="flex items-center gap-1.5 text-navy-950">
+          <ScanEye className="h-5 w-5 text-accent-600" aria-hidden="true" />
           <span className="font-display text-[15px] font-bold tracking-tight">
-            SECURE<span className="text-brand-600">EYE</span>
+            SECURE<span className="text-accent-600">EYE</span>
           </span>
         </span>
       );
@@ -101,10 +101,10 @@ function Wordmark({ variant }: { variant: WordmarkVariant }) {
       );
     case "trueview":
       return (
-        <span className="flex items-center gap-1.5 text-navy-900">
-          <Aperture className="h-5 w-5 text-sky-500" aria-hidden="true" />
+        <span className="flex items-center gap-1.5 text-navy-950">
+          <Aperture className="h-5 w-5 text-navy-500" aria-hidden="true" />
           <span className="font-display text-[15px] font-bold tracking-tight">
-            TRUE<span className="text-sky-500">VIEW</span>
+            TRUE<span className="text-navy-500">VIEW</span>
           </span>
         </span>
       );
@@ -126,7 +126,7 @@ function BrandTile({
   duplicate: boolean;
 }) {
   return (
-    <a
+    <Link
       href={whatsappUrl(
         `Hi ZOOM TECHNOLOGIES, I'd like to enquire about ${brand.name} products and solutions.`,
       )}
@@ -135,7 +135,7 @@ function BrandTile({
       tabIndex={duplicate ? -1 : undefined}
       aria-label={`Enquire about ${brand.name} products`}
       title={brand.name}
-      className="group flex h-20 w-[11.5rem] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 shadow-[0_1px_2px_rgba(7,26,51,0.03)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card sm:h-[5.25rem] sm:w-[12.5rem]"
+      className="group flex h-[5rem] w-[11.5rem] shrink-0 items-center justify-center rounded-xl bg-white px-5 shadow-[0_12px_28px_-20px_rgba(0,0,0,0.55)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_20px_38px_-20px_rgba(0,0,0,0.6)] sm:h-[5.25rem] sm:w-[12.5rem]"
     >
       {brand.kind === "image" ? (
         <Image
@@ -144,13 +144,13 @@ function BrandTile({
           width={brand.width}
           height={brand.height}
           sizes="200px"
-          className="max-h-9 w-auto max-w-[9.8rem] object-contain mix-blend-multiply"
+          className="max-h-9 w-auto max-w-[9.8rem] object-contain"
         />
       ) : (
         <Wordmark variant={brand.variant} />
       )}
       <span className="sr-only">Open a WhatsApp enquiry</span>
-    </a>
+    </Link>
   );
 }
 
@@ -159,33 +159,39 @@ export function Brands() {
     <section
       id="brands"
       aria-labelledby="brands-heading"
-      className="scroll-mt-24 border-y border-slate-200 bg-[#f7faff] py-16 md:scroll-mt-36 lg:py-20"
+      className="scroll-mt-28 bg-navy-950 py-16 md:scroll-mt-40 lg:py-20"
     >
       <div className="container-x">
         <Reveal>
-          <div className="grid items-center gap-8 rounded-3xl border border-slate-200 bg-white px-7 py-9 shadow-card sm:px-9 lg:grid-cols-[268px_minmax(0,1fr)] lg:gap-10 lg:px-10 lg:py-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12">
             <div>
-              <Eyebrow className="mb-4">Trusted Partners</Eyebrow>
               <h2
                 id="brands-heading"
-                className="font-display text-[1.65rem] leading-tight font-bold text-navy-900 sm:text-[1.8rem]"
+                className="font-display text-[1.9rem] leading-tight font-bold text-white sm:text-[2.1rem]"
               >
                 Authorized Brands
               </h2>
-              <p className="mt-3 text-[14.5px] leading-7 text-slate-600">
+              <p className="mt-3 text-[14.5px] leading-7 text-white/60">
                 We are authorized partners for leading security technology
                 brands — genuine products, reliable performance.
               </p>
+              <Link
+                href="/brands"
+                className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-accent-300 transition hover:text-white"
+              >
+                Explore brand partners
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="relative -mx-1 overflow-hidden">
-              <div className="brand-marquee brand-marquee-mask">
-                <div className="brand-marquee-track flex w-max items-stretch">
+              <div className="logo-marquee logo-marquee-mask">
+                <div className="logo-marquee-track flex w-max items-stretch">
                   {[false, true].map((duplicate) => (
                     <div
                       key={String(duplicate)}
                       aria-hidden={duplicate ? "true" : undefined}
-                      className="brand-marquee-group flex shrink-0 items-stretch gap-3 pr-3"
+                      className="logo-marquee-group flex shrink-0 items-stretch gap-3 pr-3"
                     >
                       {brands.map((brand) => (
                         <BrandTile

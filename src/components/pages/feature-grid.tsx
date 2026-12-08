@@ -12,13 +12,11 @@ type FeatureGridItem = {
 
 export function FeatureGrid({
   id,
-  eyebrow,
   title,
   description,
   items,
 }: {
   id?: string;
-  eyebrow: string;
   title: ReactNode;
   description: string;
   items: ReadonlyArray<FeatureGridItem>;
@@ -26,33 +24,31 @@ export function FeatureGrid({
   return (
     <section
       id={id}
-      className="relative overflow-hidden bg-[#f6f9ff] py-20 lg:py-24"
+      className="relative scroll-mt-28 overflow-hidden bg-mist py-20 md:scroll-mt-40 lg:py-24"
     >
-      <div
-        className="absolute inset-0 bg-dots-soft opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
-        aria-hidden="true"
-      />
       <div className="container-x relative">
         <Reveal>
-          <SectionHeading
-            eyebrow={eyebrow}
-            title={title}
-            description={description}
-          />
+          <SectionHeading title={title} description={description} />
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-11 grid gap-x-12 md:grid-cols-2 lg:mt-14">
           {items.map((item, index) => (
-            <Reveal key={item.title} delay={(index % 3) * 55} className="h-full">
-              <article className="card-surface card-interactive group relative h-full overflow-hidden p-6 lg:p-7">
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100/70 text-brand-600 ring-1 ring-brand-100 transition duration-300 ease-out group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white group-hover:ring-brand-500">
-                  <Icon name={item.icon} className="h-5.5 w-5.5" />
+            <Reveal key={item.title} delay={(index % 2) * 60}>
+              <article className="group flex items-start gap-5 border-t border-navy-200 py-7">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-navy-700 transition duration-300 group-hover:bg-accent-600 group-hover:text-white">
+                  <Icon
+                    name={item.icon}
+                    className="h-5 w-5"
+                    strokeWidth={1.9}
+                  />
                 </span>
-                <h3 className="mt-5 font-display text-[18px] leading-snug font-semibold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-[15px] leading-7 text-slate-600">
-                  {item.description}
-                </p>
+                <div>
+                  <h3 className="font-display text-[18px] leading-snug font-bold text-navy-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-7 text-slate-500">
+                    {item.description}
+                  </p>
+                </div>
               </article>
             </Reveal>
           ))}

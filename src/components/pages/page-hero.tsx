@@ -1,9 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { CtaLink, type ButtonVariant } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { Eyebrow } from "@/components/ui/section-heading";
 
 type HeroLink = {
   label: string;
@@ -13,7 +13,7 @@ type HeroLink = {
 };
 
 type PageHeroProps = {
-  eyebrow: string;
+  crumb: string;
   title: ReactNode;
   description: ReactNode;
   image: string;
@@ -24,7 +24,7 @@ type PageHeroProps = {
 };
 
 export function PageHero({
-  eyebrow,
+  crumb,
   title,
   description,
   image,
@@ -35,25 +35,40 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section
-      className="relative isolate overflow-hidden bg-ice"
+      className="relative isolate overflow-hidden bg-mist"
       aria-labelledby="page-hero-heading"
     >
       <div
-        className="absolute inset-0 -z-10 bg-grid-soft opacity-60 [mask-image:linear-gradient(to_right,black,transparent_75%)]"
+        className="absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-navy-100/50 to-transparent"
         aria-hidden="true"
       />
-      <div
-        className="absolute -right-28 top-8 -z-10 h-80 w-80 rounded-full bg-brand-200/35 blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="container-x relative py-14 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:gap-16">
+      <div className="container-x relative py-10 sm:py-14 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.78fr)] lg:gap-16">
           <Reveal>
             <div className="max-w-[44rem]">
-              <Eyebrow>{eyebrow}</Eyebrow>
+              <nav aria-label="Breadcrumb">
+                <ol className="flex items-center gap-2 text-[12.5px] font-medium text-slate-500">
+                  <li>
+                    <Link
+                      href="/"
+                      className="transition hover:text-navy-950"
+                    >
+                      Home
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">
+                    <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
+                  </li>
+                  <li>
+                    <span aria-current="page" className="text-navy-950">
+                      {crumb}
+                    </span>
+                  </li>
+                </ol>
+              </nav>
               <h1
                 id="page-hero-heading"
-                className="mt-6 text-[clamp(2.2rem,4.8vw,3.7rem)] leading-[1.06] font-bold text-navy-950"
+                className="mt-5 text-[clamp(2.3rem,4.8vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-navy-950"
               >
                 {title}
               </h1>
@@ -68,7 +83,6 @@ export function PageHero({
                   rel={primary.external ? "noopener noreferrer" : undefined}
                 >
                   {primary.label}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
                 </CtaLink>
                 {secondary ? (
                   <CtaLink
@@ -85,16 +99,23 @@ export function PageHero({
           </Reveal>
 
           <Reveal delay={100} className="relative">
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-soft ring-1 ring-slate-900/5">
+            <div
+              className="absolute -top-3 -right-3 hidden h-20 w-20 bg-accent-600 sm:block lg:-top-4 lg:-right-4 lg:h-24 lg:w-24"
+              aria-hidden="true"
+            />
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy-950 shadow-soft">
               <Image
                 src={image}
                 alt={imageAlt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className={`${imageClassName ?? "object-cover object-center"} transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className={`${imageClassName ?? "object-cover object-center"} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent" />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-transparent"
+                aria-hidden="true"
+              />
             </div>
           </Reveal>
         </div>

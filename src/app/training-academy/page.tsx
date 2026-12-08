@@ -35,10 +35,11 @@ export default function TrainingAcademyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Training & skill development academy"
+        crumb="Training Academy"
         title={
           <>
-            Build practical skills in <span className="text-sky-600">security technology</span>
+            Build practical skills in{" "}
+            <span className="text-accent-600">security technology</span>
           </>
         }
         description="Hands-on, job-oriented learning for students, technicians and teams who want to work confidently with modern security systems."
@@ -55,10 +56,10 @@ export default function TrainingAcademyPage() {
       <Academy />
       <FeatureGrid
         id="training-programs"
-        eyebrow="What you can learn"
         title={
           <>
-            Training that connects <span className="text-brand-600">theory to the field</span>
+            Training that connects{" "}
+            <span className="text-accent-600">theory to the field</span>
           </>
         }
         description="The academy focuses on useful, repeatable skills that help learners understand equipment, complete work neatly and keep systems performing."

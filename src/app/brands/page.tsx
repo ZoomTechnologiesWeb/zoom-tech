@@ -34,10 +34,11 @@ export default function BrandsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Authorized brand partners"
+        crumb="Brands"
         title={
           <>
-            Trusted technology from <span className="text-brand-700">recognized brands</span>
+            Trusted technology from{" "}
+            <span className="text-accent-600">recognized brands</span>
           </>
         }
         description="We source dependable security products and pair them with professional guidance, installation and after-sales support."
@@ -48,10 +49,10 @@ export default function BrandsPage() {
       />
       <Brands />
       <FeatureGrid
-        eyebrow="Why it matters"
         title={
           <>
-            Product confidence at <span className="text-brand-600">every step</span>
+            Product confidence at{" "}
+            <span className="text-accent-600">every step</span>
           </>
         }
         description="From first recommendation to future maintenance, our focus stays on a system you can rely on every day."

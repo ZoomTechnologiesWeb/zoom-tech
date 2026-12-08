@@ -1,0 +1,9 @@
+
+> zoom_technologies@0.1.0 start
+> next start -p 3100
+
+▲ Next.js 16.5.0
+- Local:         http://localhost:3100
+- Network:       http://192.168.56.1:3100
+✓ Ready in 649ms
+✓ Running next.config.ts took 118ms

@@ -14,10 +14,11 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About ZOOM TECHNOLOGIES"
+        crumb="About Us"
         title={
           <>
-            Security expertise built around <span className="text-brand-700">trust</span>
+            Security expertise built around{" "}
+            <span className="text-accent-600">trust</span>
           </>
         }
         description="We design, supply, install and maintain security technology solutions for homes, businesses, industries and institutions in Chhatrapati Sambhajinagar and beyond."

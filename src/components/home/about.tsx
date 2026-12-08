@@ -3,7 +3,6 @@ import { MapPin, Phone, ShieldCheck } from "lucide-react";
 import { CtaLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
-import { Eyebrow } from "@/components/ui/section-heading";
 import { aboutAchievements, contact } from "@/lib/site";
 
 export function About() {
@@ -11,42 +10,41 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-white py-24 md:scroll-mt-36 lg:py-28"
+      className="relative scroll-mt-28 overflow-hidden bg-white py-20 md:scroll-mt-40 lg:py-28"
     >
-      <div
-        className="absolute top-24 -left-32 -z-10 h-80 w-80 rounded-full bg-brand-100/50 blur-3xl"
-        aria-hidden="true"
-      />
       <div className="container-x">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16 xl:gap-20">
           <Reveal className="relative">
             <div
-              className="absolute -top-4 -left-4 h-28 w-28 rounded-2xl border border-brand-200/70 bg-brand-50 bg-dots-soft"
+              className="absolute -top-4 -left-3 hidden h-24 w-24 bg-accent-600 sm:block lg:-top-5 lg:-left-5"
               aria-hidden="true"
             />
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/70 bg-white shadow-soft ring-1 ring-slate-900/5">
+            <div className="relative overflow-hidden rounded-2xl bg-navy-100 shadow-soft">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/about-office.png"
                   alt="ZOOM TECHNOLOGIES office facade in Chhatrapati Sambhajinagar"
                   fill
-                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 48vw, 100vw"
+                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 100vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" />
-              </div>
-              <span className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-[12.5px] font-semibold text-navy-800 shadow-sm ring-1 ring-white/60 backdrop-blur">
-                <MapPin
-                  className="h-4 w-4 text-brand-600"
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
                   aria-hidden="true"
                 />
-                Chhatrapati Sambhajinagar
-              </span>
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-md bg-white/95 px-3 py-2 text-[11.5px] font-semibold tracking-[0.08em] text-navy-950 uppercase shadow-sm backdrop-blur">
+                  <MapPin
+                    className="h-3.5 w-3.5 text-accent-600"
+                    aria-hidden="true"
+                  />
+                  City Chowk, Chhatrapati Sambhajinagar
+                </span>
+              </div>
             </div>
 
-            <div className="absolute -right-2 -bottom-6 sm:right-6">
-              <div className="flex items-center gap-3.5 rounded-2xl bg-navy-950 px-5 py-4 text-white shadow-[0_2px_4px_rgba(7,26,51,0.08),0_30px_60px_-28px_rgba(7,26,51,0.75)] ring-1 ring-white/10">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-brand-300">
+            <div className="relative z-10 mx-4 -mt-10 rounded-xl bg-navy-950 p-5 text-white shadow-card-hover sm:absolute sm:right-5 sm:-bottom-8 sm:mx-0 sm:max-w-[17rem] sm:p-5">
+              <div className="flex items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-accent-300">
                   <ShieldCheck
                     className="h-5.5 w-5.5"
                     strokeWidth={1.8}
@@ -54,10 +52,10 @@ export function About() {
                   />
                 </span>
                 <div>
-                  <p className="font-display text-xl leading-none font-bold">
+                  <p className="font-display text-[1.5rem] leading-none font-extrabold text-white">
                     5+ Years
                   </p>
-                  <p className="mt-2 text-[12px] font-semibold tracking-[0.14em] text-white/65 uppercase">
+                  <p className="mt-1.5 text-[11px] font-semibold tracking-[0.12em] text-white/60 uppercase">
                     Of trusted service
                   </p>
                 </div>
@@ -65,18 +63,17 @@ export function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={100}>
-            <Eyebrow>About Us</Eyebrow>
+          <Reveal delay={100} className="lg:pb-6">
             <h2
               id="about-heading"
-              className="mt-5 text-[2rem] leading-[1.1] font-bold text-navy-900 sm:text-[2.4rem] lg:text-[2.75rem]"
+              className="text-[2rem] leading-[1.08] font-bold text-navy-950 sm:text-[2.4rem] lg:text-[2.75rem]"
             >
               Your trusted{" "}
-              <span className="text-brand-600">security &amp; surveillance</span>{" "}
+              <span className="text-accent-600">security &amp; surveillance</span>{" "}
               partner
             </h2>
             <p className="mt-6 text-[16px] leading-8 text-slate-600">
-              <strong className="font-semibold text-navy-900">
+              <strong className="font-semibold text-navy-950">
                 ZOOM TECHNOLOGIES
               </strong>{" "}
               is a trusted security and surveillance solutions provider based in
@@ -91,31 +88,32 @@ export function About() {
               responsive AMC and after-sales support.
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {aboutAchievements.map((achievement) => (
                 <div
                   key={achievement.title}
-                  className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/60 p-6 shadow-[0_1px_2px_rgba(7,26,51,0.03)] transition duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-card"
+                  className="group border-t border-slate-200 pt-4 transition hover:border-accent-300"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-sm ring-1 ring-slate-200">
-                    <Icon
-                      name={achievement.icon}
-                      className="h-5 w-5"
-                    />
-                  </span>
-                  <div>
-                    <p className="text-[15px] leading-6 font-semibold text-navy-900">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-50 text-navy-700 transition duration-300 group-hover:bg-accent-600 group-hover:text-white">
+                      <Icon
+                        name={achievement.icon}
+                        className="h-4 w-4"
+                        strokeWidth={1.9}
+                      />
+                    </span>
+                    <p className="text-[14.5px] leading-6 font-semibold text-navy-950">
                       {achievement.title}
                     </p>
-                    <p className="mt-1 text-[14px] leading-6 text-slate-600">
-                      {achievement.description}
-                    </p>
                   </div>
+                  <p className="mt-2 pl-[2.625rem] text-[13.5px] leading-6 text-slate-500">
+                    {achievement.description}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <CtaLink href={contact.phone.href}>
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Talk to our team

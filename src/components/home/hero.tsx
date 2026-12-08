@@ -1,81 +1,38 @@
 import Image from "next/image";
-import {
-  CalendarClock,
-  CheckCircle2,
-  Users,
-  BadgeCheck,
-  Cctv,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { CtaLink } from "@/components/ui/button";
 import { consultationUrl, stats } from "@/lib/site";
-
-const statIcons = {
-  cctv: Cctv,
-  users: Users,
-  badge: BadgeCheck,
-  calendar: CalendarClock,
-};
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden bg-ice"
+      className="relative isolate overflow-hidden bg-white"
       aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 -z-10 hidden lg:block">
-        <Image
-          src="/images/hero.png"
-          alt="Modern building protected by dome and bullet CCTV cameras installed by ZOOM TECHNOLOGIES"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center]"
-        />
-        <div className="absolute inset-0 hero-image-overlay" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/50 to-transparent" />
-      </div>
-
       <div
-        className="absolute inset-0 -z-10 bg-grid-soft opacity-60 [mask-image:linear-gradient(to_right,black,transparent_70%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -right-24 top-10 -z-10 h-80 w-80 rounded-full bg-brand-200/35 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -left-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-sky-200/40 blur-3xl"
+        className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-gradient-to-b from-navy-50/80 to-transparent"
         aria-hidden="true"
       />
 
-      <div className="container-x relative pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] lg:gap-16">
-          <div className="max-w-[44rem]">
-            <div className="hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/90 px-4 py-2.5 text-[12px] font-semibold tracking-[0.08em] text-brand-700 uppercase shadow-sm backdrop-blur sm:tracking-[0.14em]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
-                </span>
-                Security • Surveillance • Access Control
-              </span>
-            </div>
-
+      <div className="container-x relative py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-14 xl:gap-20">
+          <div className="max-w-[43rem]">
             <h1
               id="hero-heading"
-              className="hero-in mt-7 text-[clamp(2.3rem,4.7vw,3.55rem)] leading-[1.05] font-bold text-navy-950"
-              style={{ animationDelay: "80ms" }}
+              className="hero-in text-[clamp(2.65rem,5.4vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-navy-950"
             >
-              Next-Gen Security &amp;{" "}
-              <span className="block text-brand-700">
-                Surveillance Solutions
+              <span className="block">Next-Gen Security</span>
+              <span className="block">
+                &amp; <span className="text-accent-600">Surveillance</span>
               </span>
+              <span className="block">Solutions</span>
             </h1>
 
             <p
-              className="hero-in mt-7 max-w-[38rem] text-[16px] leading-8 text-slate-600 sm:text-[17px] sm:leading-9"
-              style={{ animationDelay: "160ms" }}
+              className="hero-in mt-6 max-w-[36rem] text-[16px] leading-8 text-slate-600 sm:mt-7 sm:text-[17px] sm:leading-9"
+              style={{ animationDelay: "90ms" }}
             >
               End-to-end CCTV, access control, networking and security
               technology solutions for homes, businesses and institutions —
@@ -84,8 +41,8 @@ export function Hero() {
             </p>
 
             <div
-              className="hero-in mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
-              style={{ animationDelay: "240ms" }}
+              className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: "170ms" }}
             >
               <CtaLink
                 href={consultationUrl}
@@ -100,8 +57,8 @@ export function Hero() {
             </div>
 
             <ul
-              className="hero-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] leading-6 font-medium text-slate-600"
-              style={{ animationDelay: "320ms" }}
+              className="hero-in mt-8 flex flex-col gap-2.5 text-[14px] leading-6 font-medium text-slate-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6"
+              style={{ animationDelay: "250ms" }}
             >
               {[
                 "Authorized branded products",
@@ -110,7 +67,7 @@ export function Hero() {
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <CheckCircle2
-                    className="h-4.5 w-4.5 text-brand-600"
+                    className="h-4 w-4 shrink-0 text-accent-600"
                     aria-hidden="true"
                   />
                   {item}
@@ -119,62 +76,71 @@ export function Hero() {
             </ul>
           </div>
 
-          <div
-            className="hero-in relative lg:hidden"
-            style={{ animationDelay: "200ms" }}
-          >
-            <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/70 shadow-soft ring-1 ring-slate-900/5">
-              <Image
-                src="/images/hero.png"
-                alt="Dome and bullet CCTV cameras installed on a modern building"
-                fill
-                priority
-                sizes="(min-width: 640px) 640px, 100vw"
-                className="object-cover object-[70%_center] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
-                <span className="rounded-full bg-white/90 px-3.5 py-2 text-[12px] font-semibold tracking-[0.12em] text-navy-900 uppercase backdrop-blur">
-                  Advanced CCTV &amp; surveillance
+          <div className="hero-in relative" style={{ animationDelay: "150ms" }}>
+            <div
+              className="absolute -top-4 -right-3 hidden h-24 w-24 bg-accent-600 sm:block lg:-top-5 lg:-right-5 lg:h-28 lg:w-28"
+              aria-hidden="true"
+            />
+
+            <div className="relative overflow-hidden rounded-2xl bg-navy-950 shadow-soft">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
+                <Image
+                  src="/images/hero.png"
+                  alt="Dome and bullet CCTV cameras installed on a modern building by ZOOM TECHNOLOGIES"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="object-cover object-[70%_center]"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/15 to-transparent"
+                  aria-hidden="true"
+                />
+
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-md bg-white/95 px-3 py-2 text-[11.5px] font-semibold tracking-[0.08em] text-navy-950 uppercase shadow-sm backdrop-blur">
+                  <ShieldCheck
+                    className="h-3.5 w-3.5 text-accent-600"
+                    aria-hidden="true"
+                  />
+                  Authorized security partner
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg">
-                  <Cctv className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
+
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
+                  <p className="text-[12px] font-semibold tracking-[0.16em] text-white/80 uppercase">
+                    CCTV · Access · Monitoring
+                  </p>
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white transition hover:text-accent-300"
+                  >
+                    View projects
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div
-          className="hero-in relative mt-12 lg:mt-16"
-          style={{ animationDelay: "380ms" }}
-        >
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200/70 shadow-card sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => {
-              const StatIcon = statIcons[stat.icon as keyof typeof statIcons];
-              return (
-                <div
-                  key={stat.label}
-                  className="flex flex-col items-start gap-3 bg-white px-5 py-6 sm:flex-row sm:items-center lg:px-8"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
-                    <StatIcon
-                      className="h-5 w-5"
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-2xl leading-none font-bold text-navy-950 sm:text-[1.7rem]">
+            <div className="relative z-10 mx-4 -mt-12 rounded-xl bg-white p-4 shadow-card-hover ring-1 ring-slate-900/[0.04] sm:mx-6 sm:p-5">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 sm:gap-x-0">
+                {stats.map((stat, index) => (
+                  <div
+                    key={stat.label}
+                    className={
+                      index > 0
+                        ? "sm:border-l sm:border-slate-200 sm:pl-5"
+                        : "sm:pl-1"
+                    }
+                  >
+                    <p className="font-display text-[1.35rem] leading-none font-extrabold text-navy-950 sm:text-[1.5rem]">
                       {stat.value}
                     </p>
-                    <p className="mt-2 text-[14.5px] leading-5 font-medium text-slate-600">
+                    <p className="mt-1.5 text-[11.5px] leading-4 font-semibold tracking-[0.04em] text-slate-500 uppercase">
                       {stat.label}
                     </p>
                   </div>
-                </div>
-              );
-            })}
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

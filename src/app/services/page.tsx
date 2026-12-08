@@ -34,10 +34,11 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Security & technology services"
+        crumb="Services"
         title={
           <>
-            Complete protection for the places that <span className="text-brand-700">matter</span>
+            Complete protection for the places that{" "}
+            <span className="text-accent-600">matter</span>
           </>
         }
         description="From a single home camera to a connected commercial site, we bring products, installation and support together under one roof."
@@ -49,10 +50,10 @@ export default function ServicesPage() {
       />
       <Services />
       <FeatureGrid
-        eyebrow="Our approach"
         title={
           <>
-            Practical solutions, <span className="text-brand-600">carefully delivered</span>
+            Practical solutions,{" "}
+            <span className="text-accent-600">carefully delivered</span>
           </>
         }
         description="Every service is shaped around reliable performance, clear communication and a clean installation experience."

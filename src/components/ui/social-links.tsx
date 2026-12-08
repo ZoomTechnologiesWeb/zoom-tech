@@ -11,14 +11,15 @@ const socialIcons = {
 } satisfies Record<SocialId, typeof FaInstagram>;
 
 const sizes = {
+  xs: "h-7 w-7 text-[12px]",
   sm: "h-9 w-9 text-[15px]",
   md: "h-11 w-11 text-[17px]",
 } as const;
 
 const variants = {
   light:
-    "bg-white/[0.06] text-white/75 ring-1 ring-white/10 hover:bg-brand-600 hover:text-white hover:ring-brand-500",
-  plain: "text-slate-500 hover:text-brand-600",
+    "bg-white/[0.06] text-white/75 ring-1 ring-white/10 hover:bg-accent-600 hover:text-white hover:ring-accent-500",
+  plain: "text-slate-500 hover:text-accent-600",
 } as const;
 
 export function SocialLinks({

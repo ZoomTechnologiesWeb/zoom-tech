@@ -34,10 +34,11 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our projects"
+        crumb="Projects"
         title={
           <>
-            Security systems designed for <span className="text-brand-700">real places</span>
+            Security systems designed for{" "}
+            <span className="text-accent-600">real places</span>
           </>
         }
         description="Explore a selection of CCTV, access control, solar surveillance and monitoring solutions shaped around the needs of each site."
@@ -48,10 +49,10 @@ export default function ProjectsPage() {
       />
       <Projects />
       <FeatureGrid
-        eyebrow="How we work"
         title={
           <>
-            From site survey to <span className="text-brand-600">steady support</span>
+            From site survey to{" "}
+            <span className="text-accent-600">steady support</span>
           </>
         }
         description="A thoughtful installation process keeps the technology useful, maintainable and aligned with the way your premises operates."
