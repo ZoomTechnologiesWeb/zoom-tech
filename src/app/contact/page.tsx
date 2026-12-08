@@ -36,33 +36,33 @@ export default function ContactPage() {
         secondary={{ label: "Call sales", href: contact.phone.href }}
       />
 
-      <section className="relative overflow-hidden bg-white py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-white py-8 lg:py-12">
         <div className="container-x relative">
           <div className="grid gap-5 lg:grid-cols-[0.84fr_1.16fr] lg:items-stretch">
             <Reveal>
-              <div className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-navy-950 p-7 text-white sm:p-9">
+              <div className="relative flex h-auto flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-navy-950 sm:p-8">
                 <div
-                  className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-accent-600/15"
+                  className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-accent-50"
                   aria-hidden="true"
                 />
-                <h2 className="max-w-sm text-2xl leading-tight font-bold text-white sm:text-[1.85rem]">
+                <h2 className="max-w-sm text-2xl leading-tight font-bold text-navy-950 sm:text-[1.85rem]">
                   A direct line to the right solution
                 </h2>
-                <p className="mt-4 max-w-md text-[15px] leading-7 text-white/65">
+                <p className="mt-4 max-w-md text-[15px] leading-7 text-slate-600">
                   Use the form to prepare a WhatsApp enquiry, or reach us
                   directly using the details below.
                 </p>
-                <div className="mt-8 flex flex-col gap-5 border-t border-white/15 pt-7">
+                <div className="mt-8 flex flex-col gap-5 border-t border-slate-200 pt-7">
                   <a
                     href={contact.phone.href}
-                    className="group flex items-start gap-3 text-white/80 transition duration-300 ease-out hover:text-white"
+                    className="group flex items-start gap-3 text-slate-600 transition duration-300 ease-out hover:text-accent-700"
                   >
                     <Phone
-                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-300"
+                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-600"
                       aria-hidden="true"
                     />
                     <span>
-                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">
+                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                         Sales &amp; enquiries
                       </span>
                       <span className="mt-1 block text-[15.5px] font-semibold">
@@ -72,14 +72,14 @@ export default function ContactPage() {
                   </a>
                   <a
                     href={contact.office.href}
-                    className="group flex items-start gap-3 text-white/80 transition duration-300 ease-out hover:text-white"
+                    className="group flex items-start gap-3 text-slate-600 transition duration-300 ease-out hover:text-accent-700"
                   >
                     <MessageCircle
-                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-300"
+                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-600"
                       aria-hidden="true"
                     />
                     <span>
-                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">
+                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                         Office / WhatsApp
                       </span>
                       <span className="mt-1 block text-[15.5px] font-semibold">
@@ -89,14 +89,14 @@ export default function ContactPage() {
                   </a>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="group flex items-start gap-3 text-white/80 transition duration-300 ease-out hover:text-white"
+                    className="group flex items-start gap-3 text-slate-600 transition duration-300 ease-out hover:text-accent-700"
                   >
                     <Mail
-                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-300"
+                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-600"
                       aria-hidden="true"
                     />
                     <span>
-                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">
+                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                         Email
                       </span>
                       <span className="mt-1 block break-all text-[15px] font-semibold">
@@ -108,30 +108,31 @@ export default function ContactPage() {
                     href={contact.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start gap-3 text-white/80 transition duration-300 ease-out hover:text-white"
+                    className="group flex items-start gap-3 text-slate-600 transition duration-300 ease-out hover:text-accent-700"
                   >
                     <MapPin
-                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-300"
+                      className="mt-1 h-4.5 w-4.5 shrink-0 text-accent-600"
                       aria-hidden="true"
                     />
                     <span>
-                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">
+                      <span className="block text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                         Office
                       </span>
-                      <span className="mt-1 block text-[13.5px] leading-6 text-white/75">
+                        <span className="mt-1 block text-[13.5px] leading-6 text-slate-600">
                         {contact.address.short}
                       </span>
                     </span>
                   </a>
                 </div>
-                <div className="mt-auto flex items-center gap-3 border-t border-white/15 pt-7">
-                  <span className="text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">
+                <div className="mt-7 flex items-center gap-3 border-t border-slate-200 pt-6">
+                  <span className="text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
                     Follow us
                   </span>
                   <SocialLinks
                     size="sm"
                     className="gap-2"
-                    itemClassName="bg-white/10"
+                    variant="plain"
+                    itemClassName="bg-accent-50"
                   />
                 </div>
               </div>

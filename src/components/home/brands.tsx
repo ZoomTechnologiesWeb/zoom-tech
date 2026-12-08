@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Aperture, ArrowRight, Plus, ScanEye, Shield } from "lucide-react";
+import { Aperture, Plus, ScanEye, Shield } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { whatsappUrl } from "@/lib/site";
 
@@ -135,7 +135,7 @@ function BrandTile({
       tabIndex={duplicate ? -1 : undefined}
       aria-label={`Enquire about ${brand.name} products`}
       title={brand.name}
-      className="group flex h-[5rem] w-[11.5rem] shrink-0 items-center justify-center rounded-xl bg-white px-5 shadow-[0_12px_28px_-20px_rgba(0,0,0,0.55)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_20px_38px_-20px_rgba(0,0,0,0.6)] sm:h-[5.25rem] sm:w-[12.5rem]"
+      className="group flex h-[5rem] w-[11.5rem] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 shadow-card transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover sm:h-[5.25rem] sm:w-[12.5rem]"
     >
       {brand.kind === "image" ? (
         <Image
@@ -159,7 +159,7 @@ export function Brands() {
     <section
       id="brands"
       aria-labelledby="brands-heading"
-      className="scroll-mt-28 bg-navy-950 py-16 md:scroll-mt-40 lg:py-20"
+      className="scroll-mt-28 border-y border-slate-200 bg-mist py-6 md:scroll-mt-40 lg:py-10"
     >
       <div className="container-x">
         <Reveal>
@@ -167,20 +167,19 @@ export function Brands() {
             <div>
               <h2
                 id="brands-heading"
-                className="font-display text-[1.9rem] leading-tight font-bold text-white sm:text-[2.1rem]"
+                className="font-display text-[1.9rem] leading-tight font-bold text-navy-950 sm:text-[2.1rem]"
               >
                 Authorized Brands
               </h2>
-              <p className="mt-3 text-[14.5px] leading-7 text-white/60">
+              <p className="mt-3 text-[14.5px] leading-7 text-slate-600">
                 We are authorized partners for leading security technology
                 brands — genuine products, reliable performance.
               </p>
               <Link
                 href="/brands"
-                className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-accent-300 transition hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-accent-700 transition hover:text-accent-600"
               >
                 Explore brand partners
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 

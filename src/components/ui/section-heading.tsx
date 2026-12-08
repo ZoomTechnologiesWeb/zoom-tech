@@ -28,7 +28,7 @@ export function SectionHeading({
     >
       <h2
         className={cn(
-          "text-[2rem] leading-[1.08] font-bold sm:text-[2.5rem] lg:text-[2.9rem]",
+          "text-[clamp(2.15rem,4vw,3.35rem)] leading-[1.02] font-bold",
           tone === "dark" ? "text-white" : "text-navy-950",
           titleClassName,
         )}
@@ -38,7 +38,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "mt-5 text-[15.5px] leading-7",
+            "mt-5 text-[16px] leading-7",
             align === "center" && "mx-auto max-w-2xl",
             tone === "dark" ? "text-white/70" : "text-slate-600",
             descriptionClassName,

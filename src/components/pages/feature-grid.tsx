@@ -24,17 +24,17 @@ export function FeatureGrid({
   return (
     <section
       id={id}
-      className="relative scroll-mt-28 overflow-hidden bg-mist py-20 md:scroll-mt-40 lg:py-24"
+      className="relative scroll-mt-28 overflow-hidden bg-mist py-8 md:scroll-mt-40 lg:py-12"
     >
       <div className="container-x relative">
         <Reveal>
           <SectionHeading title={title} description={description} />
         </Reveal>
-        <div className="mt-11 grid gap-x-12 md:grid-cols-2 lg:mt-14">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:gap-5">
           {items.map((item, index) => (
-            <Reveal key={item.title} delay={(index % 2) * 60}>
-              <article className="group flex items-start gap-5 border-t border-navy-200 py-7">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-navy-700 transition duration-300 group-hover:bg-accent-600 group-hover:text-white">
+            <Reveal key={item.title} delay={index * 70}>
+              <article className="group flex h-auto items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover sm:gap-5 sm:p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-700 transition duration-300 ease-out group-hover:bg-accent-600 group-hover:text-white">
                   <Icon
                     name={item.icon}
                     className="h-5 w-5"

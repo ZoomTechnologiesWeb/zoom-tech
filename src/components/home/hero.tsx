@@ -1,149 +1,319 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { useEffect, useRef } from "react";
+import {
+  BadgeCheck,
+  Building2,
+  Calendar,
+  Cctv,
+  Fingerprint,
+  Handshake,
+  Headset,
+  MonitorPlay,
+  Phone,
+  Shield,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { EffectFade, Keyboard } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
 import { CtaLink } from "@/components/ui/button";
-import { consultationUrl, stats } from "@/lib/site";
+import { consultationUrl, contact } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const slides = [
+  {
+    eyebrow: "Security systems for modern sites",
+    titleLead: "See clearly.",
+    titleScript: "Secure confidently.",
+    description:
+      "End-to-end CCTV, surveillance and access control designed around the way your home, business or institution actually works.",
+    image: "/images/hero.png",
+    alt: "Security cameras monitoring a modern building",
+    imageClassName: "object-[82%_center]",
+    trust: ["Professional Installation", "Genuine Products", "Local Support"],
+  },
+  {
+    eyebrow: "Security technology that keeps up",
+    titleLead: "Built to last.",
+    titleScript: "Beyond handover.",
+    description:
+      "From site survey and supply to maintenance and upgrades, one accountable team keeps your security ready for what comes next.",
+    image: "/images/cctv-banner.png",
+    alt: "Outdoor CCTV camera installed at a commercial building",
+    imageClassName: "object-[84%_center]",
+    trust: ["Free Site Survey", "Responsive AMC", "Right-Sized Systems"],
+  },
+  {
+    eyebrow: "Security training & skill development",
+    titleLead: "Build real skills.",
+    titleScript: "Protect with confidence.",
+    description:
+      "Hands-on CCTV, networking and access control training led by industry professionals - built for people who want practical, job-ready expertise.",
+    image: "/images/training.png",
+    alt: "Instructor leading a practical CCTV security training session",
+    imageClassName: "object-[86%_center]",
+    trust: ["Hands-On Sessions", "Industry Mentors", "Job-Oriented"],
+  },
+] as const;
+
+const trustIcons = [ShieldCheck, BadgeCheck, Headset] as const;
+
+const proofStats = [
+  { value: "10+", label: "Years of Experience", icon: ShieldCheck },
+  { value: "500+", label: "Installations", icon: Users },
+  { value: "100+", label: "Happy Clients", icon: Building2 },
+  { value: "24x7", label: "Support", icon: Handshake },
+] as const;
+
+const solutionTypes = [
+  {
+    label: "CCTV systems",
+    detail: "Smart camera coverage",
+    icon: Cctv,
+  },
+  {
+    label: "Access control",
+    detail: "Secure entry points",
+    icon: Fingerprint,
+  },
+  {
+    label: "Surveillance solutions",
+    detail: "Live site visibility",
+    icon: MonitorPlay,
+  },
+  {
+    label: "Site security",
+    detail: "Perimeter control",
+    icon: Shield,
+  },
+] as const;
 
 export function Hero() {
+  const swiperRef = useRef<SwiperInstance | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      swiperRef.current?.slideNext();
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section
-      id="home"
-      className="relative isolate overflow-hidden bg-white"
-      aria-labelledby="hero-heading"
+      id="top"
+      aria-label="ZOOM TECHNOLOGIES security solutions"
+      className="hero-swiper relative isolate overflow-hidden bg-[#eef6ff] text-navy-950"
     >
-      <div
-        className="absolute inset-x-0 top-0 -z-10 h-[28rem] bg-gradient-to-b from-navy-50/80 to-transparent"
-        aria-hidden="true"
-      />
+      <Swiper
+        modules={[EffectFade, Keyboard]}
+        effect="fade"
+        fadeEffect={{ crossFade: true }}
+        speed={900}
+        keyboard={{ enabled: true }}
+        loop
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
+      >
+        {slides.map((slide, index) => {
+          const HeadingTag = index === 0 ? "h1" : "p";
 
-      <div className="container-x relative py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-14 xl:gap-20">
-          <div className="max-w-[43rem]">
-            <h1
-              id="hero-heading"
-              className="hero-in text-[clamp(2.65rem,5.4vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-navy-950"
-            >
-              <span className="block">Next-Gen Security</span>
-              <span className="block">
-                &amp; <span className="text-accent-600">Surveillance</span>
-              </span>
-              <span className="block">Solutions</span>
-            </h1>
-
-            <p
-              className="hero-in mt-6 max-w-[36rem] text-[16px] leading-8 text-slate-600 sm:mt-7 sm:text-[17px] sm:leading-9"
-              style={{ animationDelay: "90ms" }}
-            >
-              End-to-end CCTV, access control, networking and security
-              technology solutions for homes, businesses and institutions —
-              designed, installed and supported by ZOOM TECHNOLOGIES in
-              Chhatrapati Sambhajinagar.
-            </p>
-
-            <div
-              className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-              style={{ animationDelay: "170ms" }}
-            >
-              <CtaLink
-                href={consultationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get a Free Consultation
-              </CtaLink>
-              <CtaLink href="/services" variant="secondary">
-                Our Services
-              </CtaLink>
-            </div>
-
-            <ul
-              className="hero-in mt-8 flex flex-col gap-2.5 text-[14px] leading-6 font-medium text-slate-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6"
-              style={{ animationDelay: "250ms" }}
-            >
-              {[
-                "Authorized branded products",
-                "Professional installation",
-                "AMC & after-sales support",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <CheckCircle2
-                    className="h-4 w-4 shrink-0 text-accent-600"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="hero-in relative" style={{ animationDelay: "150ms" }}>
-            <div
-              className="absolute -top-4 -right-3 hidden h-24 w-24 bg-accent-600 sm:block lg:-top-5 lg:-right-5 lg:h-28 lg:w-28"
-              aria-hidden="true"
-            />
-
-            <div className="relative overflow-hidden rounded-2xl bg-navy-950 shadow-soft">
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
+          return (
+            <SwiperSlide key={slide.titleScript}>
+              <article className="relative isolate overflow-hidden bg-[#eef6ff] lg:flex lg:min-h-[calc(100svh-85px)] lg:flex-col lg:justify-center">
                 <Image
-                  src="/images/hero.png"
-                  alt="Dome and bullet CCTV cameras installed on a modern building by ZOOM TECHNOLOGIES"
+                  src={slide.image}
+                  alt={slide.alt}
                   fill
-                  priority
-                  sizes="(min-width: 1024px) 46vw, 100vw"
-                  className="object-cover object-[70%_center]"
+                  priority={index === 0}
+                  sizes="100vw"
+                  className={cn(
+                    "z-0 hidden object-cover transition-transform duration-[1600ms] ease-out lg:block",
+                    slide.imageClassName,
+                  )}
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/15 to-transparent"
-                  aria-hidden="true"
-                />
+                <div className="container-x relative z-10 w-full py-8 sm:py-10 lg:py-6">
+                  <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+                    <div className="hero-in max-w-[42rem]">
+                      <div className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase sm:text-[12px]">
+                        <span
+                          className="h-[2px] w-9 bg-accent-600"
+                          aria-hidden="true"
+                        />
+                        <span>{slide.eyebrow}</span>
+                      </div>
 
-                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-md bg-white/95 px-3 py-2 text-[11.5px] font-semibold tracking-[0.08em] text-navy-950 uppercase shadow-sm backdrop-blur">
-                  <ShieldCheck
-                    className="h-3.5 w-3.5 text-accent-600"
-                    aria-hidden="true"
-                  />
-                  Authorized security partner
-                </span>
+                      <HeadingTag className="mt-4 text-[clamp(2.75rem,5.6vw,5.15rem)] leading-[0.96] font-extrabold tracking-[-0.055em] text-navy-950 drop-shadow-[0_2px_6px_rgba(255,255,255,0.8)] sm:mt-5">
+                        <span className="block">{slide.titleLead}</span>
+                        <span className="relative mt-1.5 block w-fit max-w-full pb-2">
+                          <span className="font-script inline-block text-[0.96em] leading-[0.95] font-bold text-accent-600">
+                            {slide.titleScript}
+                          </span>
+                          <svg
+                            viewBox="0 0 320 20"
+                            fill="none"
+                            aria-hidden="true"
+                            className="absolute -bottom-0.5 left-0 h-3.5 w-[86%] text-accent-600"
+                            preserveAspectRatio="none"
+                          >
+                            <path
+                              d="M4 13.5C68 5.5 172 2.5 316 8"
+                              stroke="currentColor"
+                              strokeWidth="6"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M30 18C104 11 210 10 288 14"
+                              stroke="currentColor"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              opacity="0.5"
+                            />
+                          </svg>
+                        </span>
+                      </HeadingTag>
 
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
-                  <p className="text-[12px] font-semibold tracking-[0.16em] text-white/80 uppercase">
-                    CCTV · Access · Monitoring
-                  </p>
-                  <Link
-                    href="/projects"
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white transition hover:text-accent-300"
-                  >
-                    View projects
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
+                      <p className="mt-5 max-w-[34rem] text-[15.5px] leading-7 text-slate-700 drop-shadow-[0_1px_4px_rgba(255,255,255,0.75)] sm:mt-6 sm:text-[16.5px] sm:leading-8">
+                        {slide.description}
+                      </p>
 
-            <div className="relative z-10 mx-4 -mt-12 rounded-xl bg-white p-4 shadow-card-hover ring-1 ring-slate-900/[0.04] sm:mx-6 sm:p-5">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 sm:gap-x-0">
-                {stats.map((stat, index) => (
-                  <div
-                    key={stat.label}
-                    className={
-                      index > 0
-                        ? "sm:border-l sm:border-slate-200 sm:pl-5"
-                        : "sm:pl-1"
-                    }
-                  >
-                    <p className="font-display text-[1.35rem] leading-none font-extrabold text-navy-950 sm:text-[1.5rem]">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1.5 text-[11.5px] leading-4 font-semibold tracking-[0.04em] text-slate-500 uppercase">
-                      {stat.label}
-                    </p>
+                      <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-6">
+                        <CtaLink
+                          href={consultationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="primary"
+                          className="w-full px-4 text-[14px] sm:w-auto sm:px-5 xl:px-6 xl:text-[15px]"
+                        >
+                          <Calendar
+                            className="h-[18px] w-[18px]"
+                            aria-hidden="true"
+                          />
+                          Book a free site survey
+                        </CtaLink>
+                        <CtaLink
+                          href={contact.phone.href}
+                          variant="secondary"
+                          className="w-full px-4 text-[14px] sm:w-auto sm:px-5 xl:px-6 xl:text-[15px]"
+                        >
+                          <Phone className="h-4 w-4" aria-hidden="true" />
+                          Call our team
+                        </CtaLink>
+                      </div>
+
+                      <div className="relative mt-7 h-[13.5rem] overflow-hidden border-y border-sky-200 bg-sky-100 lg:hidden">
+                        <Image
+                          src={slide.image}
+                          alt={slide.alt}
+                          fill
+                          sizes="100vw"
+                          className={cn("object-cover", slide.imageClassName)}
+                        />
+                      </div>
+
+                      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px] font-medium text-navy-800 drop-shadow-[0_1px_3px_rgba(255,255,255,0.75)] lg:mt-6 xl:gap-x-0">
+                        {slide.trust.map((item, itemIndex) => {
+                          const TrustIcon = trustIcons[itemIndex];
+                          return (
+                            <div
+                              key={item}
+                              className={cn(
+                                "flex items-center gap-2",
+                                itemIndex > 0 &&
+                                  "xl:ml-5 xl:border-l xl:border-slate-300/80 xl:pl-5",
+                              )}
+                            >
+                              <TrustIcon
+                                className="h-4.5 w-4.5 shrink-0 text-accent-600"
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-7 grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft sm:grid-cols-4 lg:mt-6">
+                        {proofStats.map((stat, statIndex) => {
+                          const StatIcon = stat.icon;
+                          return (
+                            <div
+                              key={stat.label}
+                              className={cn(
+                                "flex items-center gap-2 px-2.5 py-3.5 sm:px-3",
+                                statIndex > 1 && "border-t border-slate-200/80 sm:border-t-0",
+                                statIndex % 2 === 1 &&
+                                  "border-l border-slate-200/80 sm:border-l-0",
+                                statIndex > 0 &&
+                                  "sm:border-l sm:border-slate-200/80",
+                              )}
+                            >
+                              <StatIcon
+                                className="h-4.5 w-4.5 shrink-0 text-accent-600"
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <span className="min-w-0">
+                                <span className="block text-[15.5px] leading-none font-bold text-navy-950">
+                                  {stat.value}
+                                </span>
+                                <span className="mt-1 block text-[11px] leading-4 font-medium text-slate-500 xl:whitespace-nowrap">
+                                  {stat.label}
+                                </span>
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                    </div>
+
+                    <div className="relative hidden h-full flex-col justify-end self-stretch pb-5 lg:flex">
+                      <div className="grid w-full max-w-[36rem] grid-cols-4 gap-3 self-end">
+                        {solutionTypes.map(
+                          ({ label, detail, icon: SolutionIcon }) => (
+                            <div
+                              key={label}
+                              className="group relative overflow-hidden rounded-2xl border border-white/85 bg-white px-3 py-4 text-center shadow-[0_22px_42px_-20px_rgba(17,31,61,0.48)] transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-[0_24px_46px_-18px_rgba(17,31,61,0.58)]"
+                            >
+                              <span
+                                className="absolute inset-x-5 top-0 h-1 rounded-b-full bg-accent-600"
+                                aria-hidden="true"
+                              />
+                              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-navy-800 transition duration-300 ease-out group-hover:bg-accent-600 group-hover:text-white">
+                                <SolutionIcon
+                                  className="h-5 w-5"
+                                  aria-hidden="true"
+                                />
+                              </span>
+                              <span className="mt-2.5 block text-[10px] leading-4 font-bold tracking-[0.04em] text-navy-950 uppercase">
+                                {label}
+                              </span>
+                              <span className="mt-1 block text-[9.5px] leading-4 font-medium text-slate-500">
+                                {detail}
+                              </span>
+                            </div>
+                          ),
+                        )}
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+                </div>
+              </article>
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
+
     </section>
   );
 }

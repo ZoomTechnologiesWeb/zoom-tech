@@ -1,44 +1,53 @@
 @import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/effect-fade";
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
 
-  --color-navy-50: #f3f6fb;
-  --color-navy-100: #e3eaf4;
-  --color-navy-200: #c6d4e6;
-  --color-navy-300: #9ab0cd;
-  --color-navy-400: #6886ae;
-  --color-navy-500: #466692;
-  --color-navy-600: #335178;
-  --color-navy-700: #263f60;
-  --color-navy-800: #18304f;
-  --color-navy-900: #0a2142;
-  --color-navy-950: #05152b;
+  --font-script: var(--font-caveat), "Segoe Script", "Bradley Hand", cursive;
+
+  --color-navy-50: #f8fafc;
+  --color-navy-100: #f1f5f9;
+  --color-navy-200: #e2e8f0;
+  --color-navy-300: #cbd5e1;
+  --color-navy-400: #94a3b8;
+  --color-navy-500: #64748b;
+  --color-navy-600: #475569;
+  --color-navy-700: #334155;
+  --color-navy-800: #1f2937;
+  --color-navy-900: #171923;
+  --color-navy-950: #11131f;
 
   --color-accent-50: #fff1f2;
-  --color-accent-100: #ffe0e3;
-  --color-accent-200: #ffc5cb;
-  --color-accent-300: #ff9aa5;
-  --color-accent-400: #fb6375;
-  --color-accent-500: #e11d2e;
-  --color-accent-600: #c8102e;
-  --color-accent-700: #a70c25;
-  --color-accent-800: #8b0e24;
-  --color-accent-900: #741022;
-  --color-accent-950: #3f050d;
+  --color-accent-100: #fee2e2;
+  --color-accent-200: #fecaca;
+  --color-accent-300: #fca5a5;
+  --color-accent-400: #f87171;
+  --color-accent-500: #ef4444;
+  --color-accent-600: #dc2626;
+  --color-accent-700: #b91c1c;
+  --color-accent-800: #991b1b;
+  --color-accent-900: #7f1d1d;
+  --color-accent-950: #450a0a;
 
-  --color-mist: #f6f8fb;
+  --color-mist: #f8fafc;
 
-  --shadow-soft: 0 2px 6px rgb(5 21 43 / 0.04),
-    0 24px 60px -32px rgb(5 21 43 / 0.28);
-  --shadow-card: 0 1px 2px rgb(5 21 43 / 0.04),
-    0 18px 44px -30px rgb(5 21 43 / 0.24);
-  --shadow-card-hover: 0 2px 6px rgb(5 21 43 / 0.05),
-    0 32px 64px -32px rgb(5 21 43 / 0.32);
-  --shadow-header: 0 16px 40px -30px rgb(5 21 43 / 0.45);
-  --shadow-button: 0 10px 26px -12px rgb(200 16 46 / 0.55);
+  --color-sky-50: #eff6ff;
+  --color-sky-100: #dbeafe;
+  --color-sky-200: #bfdbfe;
+  --color-sky-300: #93c5fd;
+
+  --shadow-soft: 0 2px 6px rgb(17 19 31 / 0.04),
+    0 24px 60px -32px rgb(17 19 31 / 0.22);
+  --shadow-card: 0 1px 2px rgb(17 19 31 / 0.04),
+    0 18px 44px -30px rgb(17 19 31 / 0.2);
+  --shadow-card-hover: 0 2px 6px rgb(17 19 31 / 0.06),
+    0 32px 64px -32px rgb(17 19 31 / 0.3);
+  --shadow-header: 0 16px 40px -30px rgb(17 19 31 / 0.35);
+  --shadow-button: 0 10px 26px -12px rgb(185 28 28 / 0.45);
 
   --animate-marquee: marquee 48s linear infinite;
 }
@@ -83,6 +92,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   body {
@@ -90,6 +100,7 @@
     text-rendering: optimizeLegibility;
     caret-color: var(--color-accent-600);
     scrollbar-color: var(--color-navy-200) var(--color-navy-50);
+    overflow-x: clip;
   }
 
   h1,
@@ -148,19 +159,25 @@
 .container-x {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem;
-  padding-inline: 1.25rem;
+  max-width: 95rem;
+  padding-inline: 1.5rem;
 }
 
 @media (min-width: 640px) {
   .container-x {
-    padding-inline: 1.5rem;
+    padding-inline: 2.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-x {
-    padding-inline: 2.5rem;
+    padding-inline: 4.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-x {
+    padding-inline: 5.25rem;
   }
 }
 
@@ -231,6 +248,49 @@
 
 .logo-marquee:hover .logo-marquee-track {
   animation-play-state: paused;
+}
+
+.hero-swiper .swiper-slide {
+  height: auto;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 2.25rem;
+  height: 0.2rem;
+  margin: 0 !important;
+  border-radius: 999px;
+  background: var(--color-navy-200);
+  opacity: 1;
+  transition: background-color 250ms ease, width 250ms ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 3.5rem;
+  background: var(--color-accent-600);
+}
+
+.hero-swiper .swiper-pagination,
+.testimonials-swiper .swiper-pagination {
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.testimonials-swiper .swiper-pagination-bullet {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 !important;
+  border-radius: 999px;
+  background: var(--color-navy-300);
+  opacity: 1;
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: var(--color-accent-600);
+  transform: scale(1.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

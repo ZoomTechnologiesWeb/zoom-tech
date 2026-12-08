@@ -46,29 +46,29 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-28 overflow-hidden bg-white py-20 md:scroll-mt-40 lg:py-28"
+      className="relative scroll-mt-28 overflow-hidden bg-mist py-8 md:scroll-mt-40 lg:py-12"
     >
       <div className="container-x relative">
         <div className="grid gap-5 lg:grid-cols-[1.02fr_0.98fr]">
           <Reveal>
-            <div className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-navy-950 p-7 text-white sm:p-9 lg:p-10">
+            <div className="relative flex h-auto flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-7 text-navy-950 shadow-card sm:p-9 lg:p-10">
               <div
-                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent-600/15"
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent-50"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute right-8 bottom-8 hidden h-20 w-20 border border-white/10 lg:block"
+                className="pointer-events-none absolute right-8 bottom-8 hidden h-20 w-20 border border-accent-100 lg:block"
                 aria-hidden="true"
               />
 
               <div className="relative">
                 <h2
                   id="contact-heading"
-                  className="max-w-xl text-[2rem] leading-[1.08] font-bold text-white sm:text-[2.4rem] lg:text-[2.75rem]"
+                  className="max-w-xl text-[2rem] leading-[1.08] font-bold text-navy-950 sm:text-[2.4rem] lg:text-[2.75rem]"
                 >
                   Let&apos;s secure what matters to you.
                 </h2>
-                <p className="mt-5 max-w-lg text-[15.5px] leading-7 text-white/65">
+                <p className="mt-5 max-w-lg text-[15.5px] leading-7 text-slate-600">
                   Have a project in mind? Get a free consultation and site
                   survey from our security experts in Chhatrapati
                   Sambhajinagar.
@@ -79,7 +79,7 @@ export function Contact() {
                     href={consultationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="white"
+                    variant="primary"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Free Consultation
@@ -88,22 +88,22 @@ export function Contact() {
                     href={whatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/[0.04] px-5 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:border-white/60 hover:bg-white/10"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-navy-200 bg-white px-5 py-3.5 text-[15px] font-semibold text-navy-950 transition duration-300 hover:border-accent-200 hover:bg-accent-50"
                   >
                     Chat on WhatsApp
                   </a>
                 </div>
 
-                <div className="mt-9 grid gap-4 border-t border-white/15 pt-7 sm:grid-cols-2">
+                <div className="mt-9 grid gap-4 border-t border-slate-200 pt-7 sm:grid-cols-2">
                   {contactRows.map((row) => (
                     <a
                       key={row.label}
                       href={row.href}
                       target={row.external ? "_blank" : undefined}
                       rel={row.external ? "noopener noreferrer" : undefined}
-                      className="group -m-2 flex items-start gap-3 rounded-lg p-2 transition hover:bg-white/[0.05]"
+                      className="group -m-2 flex items-start gap-3 rounded-lg p-2 transition hover:bg-accent-50"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10 text-accent-300 transition group-hover:bg-white/15 group-hover:text-white">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent-50 text-accent-700 transition group-hover:bg-accent-600 group-hover:text-white">
                         <row.icon
                           className="h-4 w-4"
                           strokeWidth={1.9}
@@ -111,14 +111,14 @@ export function Contact() {
                         />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[11px] font-semibold tracking-[0.14em] text-white/45 uppercase">
+                        <span className="block text-[11px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                           {row.label}
                         </span>
                         <span
                           className={
                             row.label === "Office Address"
-                              ? "mt-1.5 block text-[13.5px] leading-6 text-white/75 transition group-hover:text-white"
-                              : "mt-1.5 block text-[14.5px] font-medium text-white/90 transition group-hover:text-white"
+                              ? "mt-1.5 block text-[13.5px] leading-6 text-slate-600 transition group-hover:text-navy-950"
+                              : "mt-1.5 block text-[14.5px] font-medium text-navy-950 transition group-hover:text-accent-700"
                           }
                         >
                           {row.value}
@@ -128,14 +128,15 @@ export function Contact() {
                   ))}
                 </div>
 
-                <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-6">
-                  <span className="text-[11px] font-semibold tracking-[0.14em] text-white/45 uppercase">
+                <div className="mt-8 flex items-center gap-3 border-t border-slate-200 pt-6">
+                  <span className="text-[11px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                     Follow us
                   </span>
                   <SocialLinks
                     size="sm"
                     className="gap-2"
-                    itemClassName="bg-white/10"
+                    variant="plain"
+                    itemClassName="bg-accent-50"
                   />
                 </div>
               </div>
@@ -143,7 +144,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card">
               <div className="flex flex-col gap-4 border-b border-slate-200 p-6 sm:flex-row sm:items-start sm:justify-between lg:p-7">
                 <div className="flex items-start gap-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-700">
