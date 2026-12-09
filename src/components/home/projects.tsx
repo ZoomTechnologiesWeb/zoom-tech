@@ -127,7 +127,7 @@ export function Projects() {
         <div
           ref={scrollerRef}
           onKeyDown={onKeyDown}
-          className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:mt-9 lg:gap-5"
+          className="no-scrollbar -mx-5 mt-8 flex items-stretch snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:mt-9 lg:gap-5"
           role="region"
           aria-label="Recent installation projects carousel"
           tabIndex={0}
@@ -136,9 +136,9 @@ export function Projects() {
             <Reveal
               key={project.title}
               delay={index * 60}
-              className="w-[85%] shrink-0 snap-start sm:w-[56%] lg:w-[calc((100%-2.5rem)/3)]"
+              className="h-full w-[85%] shrink-0 snap-start sm:w-[56%] lg:w-[calc((100%-2.5rem)/3)]"
             >
-              <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover">
                 <div className="relative aspect-[4/3]">
                   <Image
                     src={project.image}
@@ -162,8 +162,8 @@ export function Projects() {
                     View
                   </a>
                 </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="font-display text-xl leading-snug font-bold text-navy-950 sm:text-[1.3rem]">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="line-clamp-2 font-display text-xl leading-snug font-bold text-navy-950 sm:text-[1.3rem]">
                     {project.title}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-slate-500">

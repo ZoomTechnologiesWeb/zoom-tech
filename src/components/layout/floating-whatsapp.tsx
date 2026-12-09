@@ -3,7 +3,7 @@ import { whatsappUrl } from "@/lib/site";
 
 export function FloatingWhatsApp() {
   return (
-    <div className="group fixed right-5 bottom-5 z-40">
+    <div className="group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:right-5 sm:bottom-5">
       <span
         className="soft-pulse pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#25d366]/35"
         aria-hidden="true"

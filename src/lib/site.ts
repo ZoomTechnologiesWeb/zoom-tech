@@ -312,7 +312,7 @@ export const projects: Project[] = [
   {
     title: "Boom Barrier Installation",
     category: "Access Control",
-    blurb: "Smooth vehicle entry and exit management for commercial premises.",
+    blurb: "Smooth vehicle access for commercial premises.",
     image: "/images/boom-barrier.png",
     alt: "Automatic boom barrier at a commercial building entrance",
   },

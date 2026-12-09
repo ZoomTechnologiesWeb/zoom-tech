@@ -249,7 +249,7 @@ export function Hero() {
                             <div
                               key={stat.label}
                               className={cn(
-                                "flex items-center gap-2 px-2.5 py-3.5 sm:px-3",
+                                "flex min-w-0 items-center gap-2 px-2.5 py-3.5 sm:px-3",
                                 statIndex > 1 && "border-t border-slate-200/80 sm:border-t-0",
                                 statIndex % 2 === 1 &&
                                   "border-l border-slate-200/80 sm:border-l-0",
@@ -278,27 +278,27 @@ export function Hero() {
                     </div>
 
                     <div className="relative hidden h-full flex-col justify-end self-stretch pb-5 lg:flex">
-                      <div className="grid w-full max-w-[36rem] grid-cols-4 gap-3 self-end">
+                      <div className="grid w-full max-w-[31rem] translate-x-4 grid-cols-4 gap-2.5 self-end">
                         {solutionTypes.map(
                           ({ label, detail, icon: SolutionIcon }) => (
                             <div
                               key={label}
-                              className="group relative overflow-hidden rounded-2xl border border-white/85 bg-white px-3 py-4 text-center shadow-[0_22px_42px_-20px_rgba(17,31,61,0.48)] transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-[0_24px_46px_-18px_rgba(17,31,61,0.58)]"
+                              className="group relative overflow-hidden rounded-xl border border-white/85 bg-white px-2.5 py-3 text-center shadow-[0_18px_34px_-18px_rgba(17,31,61,0.45)] transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-[0_22px_40px_-18px_rgba(17,31,61,0.55)]"
                             >
                               <span
-                                className="absolute inset-x-5 top-0 h-1 rounded-b-full bg-accent-600"
+                                className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-accent-600"
                                 aria-hidden="true"
                               />
-                              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-navy-800 transition duration-300 ease-out group-hover:bg-accent-600 group-hover:text-white">
+                              <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-navy-800 transition duration-300 ease-out group-hover:bg-accent-600 group-hover:text-white">
                                 <SolutionIcon
-                                  className="h-5 w-5"
+                                  className="h-4.5 w-4.5"
                                   aria-hidden="true"
                                 />
                               </span>
-                              <span className="mt-2.5 block text-[10px] leading-4 font-bold tracking-[0.04em] text-navy-950 uppercase">
+                              <span className="mt-2 block text-[9px] leading-3.5 font-bold tracking-[0.04em] text-navy-950 uppercase">
                                 {label}
                               </span>
-                              <span className="mt-1 block text-[9.5px] leading-4 font-medium text-slate-500">
+                              <span className="mt-0.5 block text-[8.5px] leading-3.5 font-medium text-slate-500">
                                 {detail}
                               </span>
                             </div>

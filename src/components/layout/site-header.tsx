@@ -26,7 +26,12 @@ export function SiteHeader() {
     if (!mobileOpen) return;
 
     const originalOverflow = document.body.style.overflow;
+    const originalPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileOpen(false);
     };
@@ -34,6 +39,7 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = originalOverflow;
+      document.body.style.paddingRight = originalPaddingRight;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
@@ -57,7 +63,7 @@ export function SiteHeader() {
     );
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
       <div
         className={cn(
           "border-b bg-white/95 backdrop-blur-xl transition-[border-color,box-shadow] duration-300",
@@ -193,17 +199,17 @@ export function SiteHeader() {
       {mobileOpen ? (
         <>
           <div
-            className="fixed inset-0 top-[73px] z-0 bg-navy-950/45 backdrop-blur-[2px] lg:top-[85px] xl:hidden"
+            className="fixed inset-x-0 top-[calc(72px+env(safe-area-inset-top))] bottom-0 z-0 bg-navy-950/45 backdrop-blur-[2px] xl:hidden lg:top-[calc(84px+env(safe-area-inset-top))]"
             onClick={closeMobile}
             aria-hidden="true"
           />
           <div
             id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-73px)] overflow-y-auto border-b border-slate-200 bg-white shadow-soft lg:max-h-[calc(100dvh-85px)] xl:hidden"
+            className="fixed inset-x-0 top-[calc(72px+env(safe-area-inset-top))] z-10 max-h-[calc(100dvh-72px-env(safe-area-inset-top))] overflow-y-auto overscroll-contain border-b border-slate-200 bg-white shadow-soft xl:hidden lg:top-[calc(84px+env(safe-area-inset-top))] lg:max-h-[calc(100dvh-84px-env(safe-area-inset-top))]"
           >
             <nav
               aria-label="Mobile navigation"
-              className="container-x flex flex-col gap-1 py-4 pb-7"
+              className="container-x flex min-w-0 flex-col gap-1 py-4 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
             >
               {navLinks.map((link) =>
                 link.children ? (

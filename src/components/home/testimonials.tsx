@@ -69,8 +69,8 @@ export function Testimonials() {
             className="testimonials-swiper mt-8 !pb-10 lg:mt-9"
           >
             {testimonials.map((testimonial) => (
-              <SwiperSlide key={testimonial.name} className="!h-auto">
-                <figure className="group flex h-auto flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover sm:p-6">
+              <SwiperSlide key={testimonial.name} className="!flex !h-auto">
+                <figure className="group flex h-full flex-1 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover sm:p-6">
                   <div className="flex items-start justify-between gap-4">
                     <Stars />
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-100 bg-accent-50 px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-accent-700 uppercase">
@@ -78,7 +78,7 @@ export function Testimonials() {
                       Verified client
                     </span>
                   </div>
-                  <div className="mt-6 flex items-start gap-3">
+                  <div className="mt-5 flex min-h-0 flex-1 items-start gap-3">
                     <Quote
                       className="mt-0.5 h-7 w-7 shrink-0 text-accent-200"
                       strokeWidth={1.8}
@@ -88,7 +88,7 @@ export function Testimonials() {
                       &ldquo;{testimonial.quote}&rdquo;
                     </blockquote>
                   </div>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-200 pt-5">
+                  <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-200 pt-4">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-950 text-[12px] font-bold text-white">
                       {testimonial.initials}
                     </span>

@@ -273,21 +273,37 @@ export function Services() {
             </Reveal>
           ) : null}
           <Reveal delay={100} className="h-full">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-accent-100 bg-accent-50 p-5 text-navy-950 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover sm:p-6">
-              <div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-accent-700 shadow-sm sm:h-10 sm:w-10">
+            <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition duration-300 ease-out hover:-translate-y-1 hover:border-accent-200 hover:shadow-card-hover">
+              <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-navy-50">
+                <Image
+                  src="/images/office-barrier-entrance.png"
+                  alt="Commercial security site prepared for a site survey"
+                  fill
+                  sizes="(min-width: 1280px) 360px, (min-width: 768px) 33vw, 100vw"
+                  className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white text-accent-700 shadow-sm sm:top-4 sm:left-4 sm:h-10 sm:w-10">
                   <ShieldCheck
                     className="h-4.5 w-4.5 sm:h-5 sm:w-5"
                     aria-hidden="true"
                   />
                 </span>
-                <h3 className="mt-4 font-display text-[1.05rem] leading-snug font-bold text-navy-950 sm:text-xl">
+                <span className="absolute top-3 right-3 rounded-full border border-white bg-white px-2.5 py-1.5 text-[9px] font-bold tracking-[0.08em] text-navy-950 uppercase shadow-sm sm:top-4 sm:right-4 sm:px-3 sm:py-2 sm:text-[10px]">
+                  Free survey
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
+                <h3 className="font-display text-[1.05rem] leading-snug font-bold text-navy-950 sm:text-[1.3rem] lg:text-[1.45rem]">
                   Not sure which system fits your site?
                 </h3>
-                <p className="mt-2 text-[12px] leading-5 text-slate-600 sm:mt-2.5 sm:text-[14px] sm:leading-6">
+                <p className="mt-2 max-w-[30rem] text-[13px] leading-5 text-slate-500 sm:text-[14.5px] sm:leading-6">
                   Start with a free site survey and get a right-sized recommendation.
                 </p>
-                <ul className="mt-3 grid gap-2 border-t border-accent-100 pt-3 text-[12px] leading-5 text-slate-600 sm:mt-4 sm:gap-2.5 sm:pt-4 sm:text-[13px]">
+                <ul className="mt-3 grid gap-2 border-t border-slate-100 pt-3 text-[12px] leading-5 text-slate-600 sm:mt-4 sm:gap-2.5 sm:pt-4 sm:text-[13px]">
                   {[
                     "Discuss your site and security priorities",
                     "Review suitable camera and access options",
@@ -302,16 +318,16 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+                <CtaLink
+                  href={consultationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  className="mt-auto w-full px-4 py-2.5 text-[12.5px] sm:px-5 sm:py-3 sm:text-[14px]"
+                >
+                  Book a free survey
+                </CtaLink>
               </div>
-              <CtaLink
-                href={consultationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                className="mt-5 w-full px-4 py-2.5 text-[12.5px] sm:px-5 sm:py-3 sm:text-[14px]"
-              >
-                Book a free survey
-              </CtaLink>
             </div>
           </Reveal>
           {boomBarrier ? (

@@ -254,6 +254,15 @@
   height: auto;
 }
 
+.testimonials-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimonials-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+}
+
 .hero-swiper .swiper-pagination-bullet {
   width: 2.25rem;
   height: 0.2rem;

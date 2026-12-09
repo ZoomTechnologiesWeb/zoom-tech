@@ -76,6 +76,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#11131f",
 };
 
@@ -87,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body
-        className="flex min-h-dvh flex-col bg-white"
+        className="flex min-h-dvh flex-col bg-white pt-[calc(72px+env(safe-area-inset-top))] lg:pt-[calc(84px+env(safe-area-inset-top))]"
         suppressHydrationWarning
       >
         <a
