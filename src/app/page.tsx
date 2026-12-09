@@ -16,7 +16,7 @@ const jsonLd = {
   description:
     "Trusted security and surveillance solutions provider in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra offering CCTV, IP cameras, video intercoms, biometric access control, fire alarms, networking, AMC and security technology training.",
   image: "/images/about-office.png",
-  logo: "/images/logo.png",
+  logo: "/images/final_logo.png",
   telephone: contact.phone.display,
   email: contact.email,
   hasMap: contact.mapsUrl,

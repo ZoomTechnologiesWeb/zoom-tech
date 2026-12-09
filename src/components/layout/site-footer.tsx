@@ -57,12 +57,12 @@ export function SiteFooter() {
             <Link href="/" aria-label="ZOOM TECHNOLOGIES — back to home">
               <span className="inline-flex rounded-lg bg-white px-3 py-2">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/final_logo.png"
                   alt="ZOOM TECHNOLOGIES"
-                  width={2169}
-                  height={725}
-                  sizes="180px"
-                  className="h-8 w-auto"
+                  width={1774}
+                  height={887}
+                  sizes="240px"
+                  className="h-24 w-auto"
                 />
               </span>
             </Link>

@@ -80,13 +80,13 @@ export function SiteHeader() {
             onClick={closeMobile}
           >
             <Image
-              src="/images/logo.png"
+              src="/images/final_logo.png"
               alt="ZOOM TECHNOLOGIES"
-              width={2169}
-              height={725}
+              width={1774}
+              height={887}
               priority
-              sizes="(min-width: 768px) 168px, 140px"
-              className="h-11 w-auto md:h-12"
+              sizes="(min-width: 768px) 160px, 128px"
+              className="h-16 w-auto md:h-20"
             />
           </Link>
 
